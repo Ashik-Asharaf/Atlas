@@ -1,0 +1,537 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<title>Social Media Manager - Dashboard</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+<style>
+/* ======================================================
+   DESIGN TOKENS
+====================================================== */
+
+:root {
+  --bg-main: #0a0a0a;
+  --bg-soft: #111111;
+  --bg-light: #f4f4f4;
+
+  --text-main: #f9f9f9;
+  --text-dark: #111111;
+  --text-muted: #8a8a8a;
+
+  --accent: #E85002;
+
+  --radius-xl: 34px;
+  --radius-lg: 26px;
+  --radius-md: 18px;
+  --radius-sm: 12px;
+
+  --blur: 24px;
+  --lift: -10%;
+
+  --gap-lg: 36px;
+  --gap-md: 24px;
+}
+
+/* ======================================================
+   RESET
+====================================================== */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  background: #000000;
+  color: var(--text-main);
+  overflow-x: hidden;
+  margin: 0;
+  padding: 0;
+}
+
+/* ======================================================
+   NAVIGATION
+====================================================== */
+
+.navbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 70px;
+  background: rgba(255,255,255,0.08);
+  backdrop-filter: blur(25px);
+  -webkit-backdrop-filter: blur(25px);
+  border-bottom: 1px solid rgba(255,255,255,0.12);
+  z-index: 1000;
+  padding: 0 40px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.navbar-brand {
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--text-main);
+  text-decoration: none;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.navbar-brand i {
+  color: var(--accent);
+}
+
+.navbar-nav {
+  display: flex;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  gap: 30px;
+}
+
+.navbar-nav li {
+  position: relative;
+}
+
+.navbar-nav a {
+  color: var(--text-main);
+  text-decoration: none;
+  font-weight: 500;
+  font-size: 14px;
+  padding: 8px 16px;
+  border-radius: var(--radius-sm);
+  transition: all 0.3s ease;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.navbar-nav a:hover {
+  background: rgba(255,255,255,0.1);
+  color: var(--accent);
+}
+
+.navbar-nav a.active {
+  background: rgba(232,132,2,0.2);
+  color: var(--accent);
+}
+
+/* ======================================================
+   MAIN CONTENT
+====================================================== */
+
+.main-content {
+  margin-top: 70px;
+  min-height: calc(100vh - 70px);
+}
+
+/* ======================================================
+   HERO SECTION
+====================================================== */
+
+.hero-shell {
+  padding: 100px 40px 60px;
+  max-width: 1400px;
+  margin: 0 auto;
+  min-height: 900px;
+}
+
+.hero-geometry {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: var(--gap-lg);
+  height: 100%;
+}
+
+.hero-left {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.hero-left h1 {
+  font-size: clamp(42px, 5vw, 64px);
+  font-weight: 700;
+  line-height: 1.1;
+  margin-bottom: 24px;
+  background: linear-gradient(135deg, #fff 0%, #e0e0e0 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.hero-left p {
+  font-size: 18px;
+  line-height: 1.6;
+  color: rgba(249,249,249,0.8);
+  max-width: 500px;
+}
+
+.hero-spine {
+  display: flex;
+  flex-direction: column;
+  gap: var(--gap-md);
+}
+
+.hero-card {
+  background: rgba(255,255,255,0.08);
+  backdrop-filter: blur(25px);
+  -webkit-backdrop-filter: blur(25px);
+  color: var(--text-main);
+  border-radius: 24px;
+  padding: 28px;
+  box-shadow: 0 8px 32px rgba(0,0,0,0.2);
+  border: 1px solid rgba(255,255,255,0.12);
+  position: relative;
+  overflow: hidden;
+  transition: all 0.3s ease;
+}
+
+.hero-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, rgba(255,255,255,0.08) 0%, rgba(255,255,255,0.02) 100%);
+  z-index: -1;
+}
+
+.hero-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 40px rgba(0,0,0,0.3);
+  border-color: rgba(255,255,255,0.18);
+}
+
+.hero-card h3 {
+  font-size: 18px;
+  font-weight: 600;
+  margin-bottom: 16px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.hero-card h3 i {
+  color: var(--accent);
+}
+
+.hero-card p {
+  font-size: 14px;
+  line-height: 1.6;
+  color: rgba(249,249,249,0.8);
+  margin-bottom: 20px;
+}
+
+/* Tall card */
+.hero-card.tall {
+  height: 320px;
+}
+
+/* Short card */
+.hero-card.short {
+  height: 180px;
+}
+
+/* Wide card */
+.hero-card.wide {
+  grid-column: span 2;
+}
+
+.hero-mini {
+  align-self: flex-start;
+  margin-top: 80px;
+
+  background: rgba(255,255,255,0.08);
+  backdrop-filter: blur(25px);
+  -webkit-backdrop-filter: blur(25px);
+  border-radius: 20px;
+  padding: 20px;
+  border: 1px solid rgba(255,255,255,0.12);
+  position: relative;
+  overflow: hidden;
+  box-shadow: 0 8px 32px rgba(0,0,0,0.2);
+  transition: all 0.3s ease;
+}
+
+.hero-mini::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, rgba(255,255,255,0.08) 0%, rgba(255,255,255,0.02) 100%);
+  z-index: -1;
+}
+
+.hero-mini:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 40px rgba(0,0,0,0.25);
+  border-color: rgba(255,255,255,0.18);
+}
+
+.hero-mini span {
+  font-size: 13px;
+  color: #eaeaea;
+}
+
+/* ======================================================
+   INFO SECTION
+====================================================== */
+
+.section {
+  padding: 60px 40px;
+}
+
+.section-inner {
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+.info-grid {
+  display: grid;
+  grid-template-columns: repeat(3,1fr);
+  gap: var(--gap-lg);
+}
+
+.info {
+  background: rgba(255,255,255,0.08);
+  backdrop-filter: blur(25px);
+  -webkit-backdrop-filter: blur(25px);
+  border-radius: 24px;
+  padding: 32px;
+  border: 1px solid rgba(255,255,255,0.12);
+  position: relative;
+  overflow: hidden;
+  box-shadow: 0 8px 32px rgba(0,0,0,0.2);
+  transition: all 0.3s ease;
+}
+
+.info::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, rgba(255,255,255,0.08) 0%, rgba(255,255,255,0.02) 100%);
+  z-index: -1;
+}
+
+.info:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 40px rgba(0,0,0,0.3);
+  border-color: rgba(255,255,255,0.18);
+}
+
+.info h4 {
+  font-size: 18px;
+  margin-bottom: 14px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.info h4 i {
+  color: var(--accent);
+}
+
+.info p {
+  font-size: 14px;
+  line-height: 1.6;
+  color: rgba(249,249,249,0.8);
+}
+
+/* ======================================================
+   RESPONSIVE
+====================================================== */
+
+@media (max-width: 1100px) {
+  .hero-geometry {
+    grid-template-columns: 1fr;
+    gap: 40px;
+  }
+  
+  .hero-card.wide {
+    grid-column: span 1;
+  }
+  
+  .info-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 768px) {
+  .navbar {
+    padding: 0 20px;
+  }
+  
+  .navbar-nav {
+    gap: 15px;
+  }
+  
+  .navbar-nav a {
+    padding: 6px 12px;
+    font-size: 13px;
+  }
+  
+  .hero-shell {
+    padding: 80px 20px 40px;
+  }
+  
+  .section {
+    padding: 40px 20px;
+  }
+}
+</style>
+</head>
+<body>
+
+<!-- NAVIGATION -->
+<nav class="navbar">
+  <a href="/" class="navbar-brand">
+    <i class="fas fa-rocket"></i>
+    Social Media Manager
+  </a>
+  
+  <ul class="navbar-nav">
+    <li><a href="/" class="active"><i class="fas fa-home"></i> Dashboard</a></li>
+    <li><a href="/connections/"><i class="fas fa-link"></i> Connections</a></li>
+    <li><a href="/create-post/"><i class="fas fa-plus-circle"></i> Create Post</a></li>
+    <li><a href="/posts/"><i class="fas fa-list"></i> Posts</a></li>
+    <li><a href="/schedule/"><i class="fas fa-calendar-alt"></i> Schedule</a></li>
+  </ul>
+</nav>
+
+<!-- MAIN CONTENT -->
+<div class="main-content">
+
+  <!-- HERO -->
+  <section class="hero-shell">
+    <div class="hero-geometry">
+      <!-- LEFT HEADLINE -->
+      <div class="hero-left">
+        <h1>Post Everywhere.<br>Grow Smarter.</h1>
+        <p>
+          The ultimate social media command center.
+          Connect, create, and conquer all platforms from one dashboard.
+        </p>
+      </div>
+
+      <!-- MID SPINE -->
+      <div class="hero-spine">
+        <div class="hero-card tall">
+          <h3><i class="fas fa-rocket"></i> Multi-Platform Publishing</h3>
+          <p>
+            Post simultaneously across Instagram, LinkedIn, X, and Pinterest.
+            One upload, instant distribution to all your social networks.
+          </p>
+          <div style="margin-top: 20px;">
+            <div style="margin-bottom: 12px;">
+              <span style="font-size: 14px; color: rgba(249,249,249,0.8); font-weight: 600;"><i class="fas fa-check"></i> Auto-formatting</span>
+            </div>
+            <div style="margin-bottom: 12px;">
+              <span style="font-size: 14px; color: rgba(249,249,249,0.8); font-weight: 600;"><i class="fas fa-check"></i> Cross-platform optimization</span>
+            </div>
+            <div style="margin-bottom: 12px;">
+              <span style="font-size: 14px; color: rgba(249,249,249,0.8); font-weight: 600;"><i class="fas fa-check"></i> Real-time posting</span>
+            </div>
+            <div>
+              <span style="font-size: 14px; color: rgba(249,249,249,0.8); font-weight: 600;"><i class="fas fa-check"></i> Media adaptation</span>
+            </div>
+          </div>
+          <div style="margin-top: 20px; padding: 12px; background: rgba(232,132,2,0.2); border-radius: 8px;">
+            <div style="font-size: 12px; color: rgba(249,249,249,0.9);">Connected Platforms: 2/4</div>
+            <div style="font-size: 10px; color: rgba(249,249,249,0.7); margin-top: 4px;">Instagram • LinkedIn</div>
+          </div>
+        </div>
+
+        <div class="hero-card short">
+          <h3><i class="fas fa-robot"></i> AI Content Generator</h3>
+          <p>
+            Smart descriptions, hashtags, and optimal posting times.
+            Powered by advanced AI for maximum engagement.
+          </p>
+          <div style="margin-top: 15px; display: flex; justify-content: space-between;">
+            <div>
+              <div style="font-size: 12px; color: rgba(249,249,249,0.7);">AI Credits</div>
+              <div style="font-size: 16px; font-weight: 600; color: #E85002;">850/1000</div>
+            </div>
+            <div style="text-align: right;">
+              <div style="font-size: 12px; color: rgba(249,249,249,0.7);">Generated</div>
+              <div style="font-size: 16px; font-weight: 600;">247 posts</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-card wide">
+          <h3><i class="fas fa-calendar-alt"></i> Smart Scheduling & Promotion</h3>
+          <p>
+            Schedule posts for peak engagement times. Costless promotion strategies
+            for both videos and images across all platforms.
+          </p>
+          <div style="margin-top: 15px; display: grid; grid-template-columns: 1fr 1fr; gap: 10px;">
+            <div style="padding: 8px; background: rgba(255,255,255,0.1); border-radius: 6px;">
+              <div style="font-size: 11px; color: rgba(249,249,249,0.7);">Scheduled Today</div>
+              <div style="font-size: 18px; font-weight: 600; color: #4CAF50;">8 posts</div>
+            </div>
+            <div style="padding: 8px; background: rgba(255,255,255,0.1); border-radius: 6px;">
+              <div style="font-size: 11px; color: rgba(249,249,249,0.7);">Active Promotions</div>
+              <div style="font-size: 18px; font-weight: 600; color: #2196F3;">12 campaigns</div>
+            </div>
+          </div>
+          <div style="margin-top: 12px; display: flex; gap: 8px;">
+            <span style="font-size: 11px; background: rgba(232,132,2,0.2); padding: 2px 8px; border-radius: 4px;"><i class="fas fa-video"></i> Videos</span>
+            <span style="font-size: 11px; background: rgba(232,132,2,0.2); padding: 2px 8px; border-radius: 4px;"><i class="fas fa-image"></i> Images</span>
+            <span style="font-size: 11px; background: rgba(232,132,2,0.2); padding: 2px 8px; border-radius: 4px;"><i class="fas fa-bullhorn"></i> Auto-promote</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- RIGHT MICRO -->
+      <div class="hero-mini">
+        <div style="margin-bottom: 12px;">
+          <span style="font-size: 14px; font-weight: 600;"><i class="fas fa-bullseye"></i> 4 Platforms Connected</span>
+        </div>
+        <div style="font-size: 11px; color: rgba(234,234,234,0.8); line-height: 1.4;">
+          <div>2 Active</div>
+          <div>2 Pending</div>
+        </div>
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- INFO -->
+  <section class="section">
+    <div class="section-inner">
+      <div class="info-grid">
+        <div class="info">
+          <h4><i class="fas fa-camera"></i> Instagram Integration</h4>
+          <p>
+            Auto-format posts, stories, and reels. AI-generated captions with trending hashtags.
+          </p>
+        </div>
+        <div class="info">
+          <h4><i class="fas fa-briefcase"></i> LinkedIn Professional</h4>
+          <p>
+            Business-focused content optimization. Professional networking post scheduling.
+          </p>
+        </div>
+        <div class="info">
+          <h4><i class="fas fa-twitter"></i> X (Twitter) & Pinterest</h4>
+          <p>
+            Real-time posting and visual content promotion. Cross-platform content adaptation.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</div>
+
+</body>
+</html>

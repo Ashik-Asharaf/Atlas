@@ -1,0 +1,563 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Social Media Manager - Create Post</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<style>
+/* ======================================================
+   DESIGN TOKENS
+====================================================== */
+
+:root {
+  --bg-main: #0a0a0a;
+  --bg-soft: #111111;
+  --bg-light: #f4f4f4;
+
+  --text-main: #f9f9f9;
+  --text-dark: #111111;
+  --text-muted: #8a8a8a;
+
+  --accent: #E85002;
+
+  --radius-xl: 34px;
+  --radius-lg: 26px;
+  --radius-md: 18px;
+  --radius-sm: 12px;
+
+  --blur: 24px;
+  --lift: -10%;
+
+  --gap-lg: 36px;
+  --gap-md: 24px;
+}
+
+/* ======================================================
+   RESET
+====================================================== */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  background: #000000;
+  color: var(--text-main);
+  overflow-x: hidden;
+  margin: 0;
+  padding: 0;
+}
+
+/* ======================================================
+   NAVIGATION
+====================================================== */
+
+.navbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 70px;
+  background: rgba(255,255,255,0.08);
+  backdrop-filter: blur(25px);
+  -webkit-backdrop-filter: blur(25px);
+  border-bottom: 1px solid rgba(255,255,255,0.12);
+  z-index: 1000;
+  padding: 0 40px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.navbar-brand {
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--text-main);
+  text-decoration: none;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.navbar-brand i {
+  color: var(--accent);
+}
+
+.navbar-nav {
+  display: flex;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  gap: 30px;
+}
+
+.navbar-nav li {
+  position: relative;
+}
+
+.navbar-nav a {
+  color: var(--text-main);
+  text-decoration: none;
+  font-weight: 500;
+  font-size: 14px;
+  padding: 8px 16px;
+  border-radius: var(--radius-sm);
+  transition: all 0.3s ease;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.navbar-nav a:hover {
+  background: rgba(255,255,255,0.1);
+  color: var(--accent);
+}
+
+.navbar-nav a.active {
+  background: rgba(232,132,2,0.2);
+  color: var(--accent);
+}
+
+/* ======================================================
+   MAIN CONTENT
+====================================================== */
+
+.main-content {
+  margin-top: 70px;
+  min-height: calc(100vh - 70px);
+  padding: 40px;
+}
+
+.container { 
+  max-width: 900px; 
+  margin: 0 auto; 
+  padding: 20px; 
+}
+
+/* ======================================================
+   FORM ELEMENTS
+====================================================== */
+
+textarea, input, select {
+  width: 100%;
+  padding: 16px;
+  margin: 10px 0;
+  border: 1px solid rgba(255,255,255,0.2);
+  border-radius: 16px;
+  background: rgba(255,255,255,0.08);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  color: white;
+  font-family: 'Inter', sans-serif;
+  font-size: 14px;
+  transition: all 0.3s ease;
+  box-sizing: border-box;
+}
+
+textarea:focus, input:focus, select:focus {
+  outline: none;
+  border-color: rgba(255,255,255,0.4);
+  background: rgba(255,255,255,0.12);
+  box-shadow: 0 0 0 3px rgba(255,255,255,0.1);
+}
+
+textarea::placeholder, input::placeholder {
+  color: rgba(255,255,255,0.6);
+}
+
+/* ======================================================
+   PLATFORM SELECTION
+====================================================== */
+
+.platform-box {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 15px;
+  margin: 20px 0;
+}
+
+.platform {
+  background: rgba(255,255,255,0.08);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  padding: 20px;
+  border-radius: 16px;
+  border: 1px solid rgba(255,255,255,0.12);
+  cursor: pointer;
+  transition: all 0.3s ease;
+  text-align: center;
+}
+
+.platform:hover {
+  background: rgba(255,255,255,0.12);
+  border-color: rgba(255,255,255,0.2);
+  transform: translateY(-2px);
+}
+
+.platform.selected {
+  background: rgba(232,132,2,0.2);
+  border-color: var(--accent);
+}
+
+.platform i {
+  font-size: 24px;
+  margin-bottom: 8px;
+  color: var(--accent);
+}
+
+/* ======================================================
+   BUTTONS
+====================================================== */
+
+button {
+  padding: 14px 28px;
+  background: rgba(255,255,255,0.1);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid rgba(255,255,255,0.2);
+  border-radius: 12px;
+  color: white;
+  font-family: 'Inter', sans-serif;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  font-size: 14px;
+  margin: 8px;
+}
+
+button:hover {
+  background: rgba(255,255,255,0.15);
+  border-color: rgba(255,255,255,0.3);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 25px rgba(0,0,0,0.2);
+}
+
+button.primary {
+  background: var(--accent);
+  border-color: var(--accent);
+}
+
+button.primary:hover {
+  background: #d64802;
+  border-color: #d64802;
+}
+
+.button-group {
+  display: flex;
+  gap: 12px;
+  justify-content: flex-end;
+  margin-top: 24px;
+}
+
+/* ======================================================
+   RESPONSIVE
+====================================================== */
+
+@media (max-width: 768px) {
+  .navbar {
+    padding: 0 20px;
+  }
+  
+  .navbar-nav {
+    gap: 15px;
+  }
+  
+  .navbar-nav a {
+    padding: 6px 12px;
+    font-size: 13px;
+  }
+  
+  .main-content {
+    padding: 20px;
+  }
+  
+  .platform-box {
+    grid-template-columns: 1fr;
+  }
+  
+  .button-group {
+    flex-direction: column;
+  }
+}
+</style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<header class="navbar">
+  <a href="/" class="navbar-brand">
+    <i class="fas fa-rocket"></i>
+    Social Media Manager
+  </a>
+
+  <ul class="navbar-nav">
+    <li>
+      <a href="/">
+        <i class="fas fa-home"></i>
+        Dashboard
+      </a>
+    </li>
+
+    <li>
+      <a href="/create-post/" class="active">
+        <i class="fas fa-plus-circle"></i>
+        Create
+      </a>
+    </li>
+
+    <li>
+      <a href="/schedule/">
+        <i class="fas fa-calendar-alt"></i>
+        Schedule
+      </a>
+    </li>
+
+    <li>
+      <a href="/posts/">
+        <i class="fas fa-list"></i>
+        Posts
+      </a>
+    </li>
+
+    <li>
+      <a href="/connections/">
+        <i class="fas fa-link"></i>
+        Connections
+      </a>
+    </li>
+
+    <li>
+      <a href="/settings/">
+        <i class="fas fa-cog"></i>
+        Settings
+      </a>
+    </li>
+  </ul>
+</header>
+
+<!-- MAIN CONTENT -->
+<div class="main-content">
+  <div class="container">
+    <h2 style="font-size: 28px; margin-bottom: 24px; color: var(--text-main);">Create New Post</h2>
+
+    <!-- PLATFORM SELECTION -->
+    <div class="platform-box">
+      <div class="platform selected">
+        <i class="fab fa-instagram"></i>
+        <div>Instagram</div>
+      </div>
+      <div class="platform selected">
+        <i class="fab fa-linkedin"></i>
+        <div>LinkedIn</div>
+      </div>
+      <div class="platform">
+        <i class="fab fa-twitter"></i>
+        <div>X (Twitter)</div>
+      </div>
+      <div class="platform">
+        <i class="fab fa-pinterest"></i>
+        <div>Pinterest</div>
+      </div>
+    </div>
+
+    <!-- CONTENT INPUT -->
+    <textarea placeholder="What's on your mind? Share your thoughts..." rows="6"></textarea>
+
+    <!-- ACTION BUTTONS -->
+    <div class="button-group">
+      <button>Save as Draft</button>
+      <button class="primary">Post Now</button>
+    </div>
+  </div>
+</div>
+
+</body>
+</html>
+  background: rgba(255,255,255,0.08);
+  backdrop-filter: blur(15px);
+  -webkit-backdrop-filter: blur(15px);
+  padding: 12px 16px;
+  border-radius: 16px;
+  border: 1px solid rgba(255,255,255,0.12);
+  position: relative;
+  overflow: hidden;
+  transition: all 0.3s ease;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.platform::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, rgba(255,255,255,0.08) 0%, rgba(255,255,255,0.02) 100%);
+  z-index: -1;
+}
+
+.platform:hover {
+  background: rgba(255,255,255,0.12);
+  border-color: rgba(255,255,255,0.2);
+  transform: translateY(-2px);
+}
+
+.platform input[type="checkbox"] {
+  margin: 0;
+}
+button {
+  padding: 14px 24px;
+  margin-top: 10px;
+  cursor: pointer;
+  background: rgba(255,255,255,0.1);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid rgba(255,255,255,0.2);
+  border-radius: 16px;
+  color: white;
+  font-family: 'Inter', sans-serif;
+  font-weight: 600;
+  font-size: 14px;
+  transition: all 0.3s ease;
+  margin-right: 10px;
+}
+
+button:hover {
+  background: rgba(255,255,255,0.15);
+  border-color: rgba(255,255,255,0.3);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 25px rgba(0,0,0,0.2);
+}
+
+button:last-child {
+  margin-right: 0;
+}
+.caption-box {
+  background: rgba(255,255,255,0.08);
+  backdrop-filter: blur(25px);
+  -webkit-backdrop-filter: blur(25px);
+  padding: 20px;
+  border-radius: 24px;
+  margin-top: 15px;
+  border: 1px solid rgba(255,255,255,0.12);
+  position: relative;
+  overflow: hidden;
+  box-shadow: 0 8px 32px rgba(0,0,0,0.2);
+  transition: all 0.3s ease;
+}
+
+.caption-box::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, rgba(255,255,255,0.08) 0%, rgba(255,255,255,0.02) 100%);
+  z-index: -1;
+}
+
+.caption-box:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 40px rgba(0,0,0,0.25);
+  border-color: rgba(255,255,255,0.18);
+}
+</style>
+</head>
+<body>
+
+<div class="container">
+<h2><i class="fas fa-rocket"></i> Create Multi-Platform Post</h2>
+
+<label><i class="fas fa-pen"></i> Master Content</label>
+<textarea rows="4" placeholder="Enter your main content here... AI will optimize for each platform"></textarea>
+
+<label><i class="fas fa-paperclip"></i> Upload Media (Videos & Images)</label>
+<input type="file" multiple accept="image/*,video/*">
+
+<div class="platform-box">
+  <label class="platform">
+    <input type="checkbox" checked> <i class="fas fa-camera"></i> Instagram
+  </label>
+  <label class="platform">
+    <input type="checkbox" checked> <i class="fas fa-briefcase"></i> LinkedIn
+  </label>
+  <label class="platform">
+    <input type="checkbox"> <i class="fas fa-twitter"></i> X (Twitter)
+  </label>
+  <label class="platform">
+    <input type="checkbox"> <i class="fas fa-pinterest"></i> Pinterest
+  </label>
+</div>
+
+<button onclick="generate()"><i class="fas fa-robot"></i> Generate AI Content</button>
+
+<div class="caption-box">
+  <h4><i class="fas fa-camera"></i> Instagram Optimized</h4>
+  <textarea rows="4" placeholder="AI-generated Instagram caption with hashtags..."></textarea>
+  <div style="margin-top: 8px; font-size: 12px; color: #666;">
+    <span><i class="fas fa-users"></i> Best for: Visual engagement</span> | 
+    <span><i class="fas fa-clock"></i> Optimal: 6-9 PM</span>
+  </div>
+</div>
+
+<div class="caption-box">
+  <h4><i class="fas fa-briefcase"></i> LinkedIn Professional</h4>
+  <textarea rows="4" placeholder="AI-generated LinkedIn professional post..."></textarea>
+  <div style="margin-top: 8px; font-size: 12px; color: #666;">
+    <span><i class="fas fa-users"></i> Best for: B2B engagement</span> | 
+    <span><i class="fas fa-clock"></i> Optimal: 8-10 AM</span>
+  </div>
+</div>
+
+<div class="caption-box">
+  <h4><i class="fas fa-twitter"></i> X (Twitter) Version</h4>
+  <textarea rows="3" placeholder="AI-generated tweet with hashtags..."></textarea>
+  <div style="margin-top: 8px; font-size: 12px; color: #666;">
+    <span><i class="fas fa-users"></i> Best for: Real-time engagement</span> | 
+    <span><i class="fas fa-clock"></i> Optimal: 12-3 PM</span>
+  </div>
+</div>
+
+<div class="caption-box">
+  <h4><i class="fas fa-pinterest"></i> Pinterest Pin Description</h4>
+  <textarea rows="3" placeholder="AI-generated Pinterest description..."></textarea>
+  <div style="margin-top: 8px; font-size: 12px; color: #666;">
+    <span><i class="fas fa-users"></i> Best for: Visual discovery</span> | 
+    <span><i class="fas fa-clock"></i> Optimal: 8-11 PM</span>
+  </div>
+</div>
+
+<div style="display: flex; gap: 10px; margin-top: 20px;">
+  <button style="background: #E85002; color: white; border: none;"><i class="fas fa-paper-plane"></i> Post Now</button>
+  <button style="background: #667eea; color: white; border: none;"><i class="fas fa-calendar-alt"></i> Schedule</button>
+  <button style="background: #666; color: white; border: none;"><i class="fas fa-save"></i> Save Draft</button>
+</div>
+
+</div>
+
+<script>
+function generate() {
+  // Simulate AI content generation
+  const captions = document.querySelectorAll('textarea');
+  const aiContent = {
+    instagram: "🌟 Exciting news! Check out our latest update. #innovation #tech #business #growth",
+    linkedin: "I'm thrilled to share our recent progress in the industry. This achievement represents our commitment to excellence and innovation. #business #leadership #success",
+    twitter: "Big news! 🚀 Our latest update is live. Innovation meets excellence. #tech #business #growth",
+    pinterest: "Discover the latest trends in business innovation. Perfect for entrepreneurs and professionals looking to grow their impact."
+  };
+  
+  captions.forEach((textarea, index) => {
+    if (index === 0) textarea.value = aiContent.instagram;
+    if (index === 1) textarea.value = aiContent.linkedin;
+    if (index === 2) textarea.value = aiContent.twitter;
+    if (index === 3) textarea.value = aiContent.pinterest;
+  });
+  
+  alert("✅ AI content generated for all platforms!");
+}
+</script>
+
+</body>
+</html>

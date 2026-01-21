@@ -1,0 +1,531 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Schedule - Social Media Manager</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<style>
+body { 
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  background: #000000;
+  min-height: 100vh;
+  margin: 0;
+  padding: 20px;
+}
+
+.schedule-container {
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+.header {
+  text-align: center;
+  margin-bottom: 40px;
+}
+
+.header h1 {
+  font-size: 42px;
+  color: white;
+  margin-bottom: 10px;
+  font-weight: 700;
+}
+
+.header p {
+  font-size: 18px;
+  color: rgba(255,255,255,0.8);
+}
+
+.schedule-grid {
+  display: grid;
+  grid-template-columns: 1fr 2fr;
+  gap: 30px;
+}
+
+.schedule-form {
+  background: rgba(255,255,255,0.08);
+  backdrop-filter: blur(25px);
+  -webkit-backdrop-filter: blur(25px);
+  border-radius: 24px;
+  padding: 30px;
+  border: 1px solid rgba(255,255,255,0.12);
+  position: relative;
+  overflow: hidden;
+  box-shadow: 0 8px 32px rgba(0,0,0,0.2);
+}
+
+.schedule-form::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, rgba(255,255,255,0.08) 0%, rgba(255,255,255,0.02) 100%);
+  z-index: -1;
+}
+
+.calendar-view {
+  background: rgba(255,255,255,0.08);
+  backdrop-filter: blur(25px);
+  -webkit-backdrop-filter: blur(25px);
+  border-radius: 24px;
+  padding: 30px;
+  border: 1px solid rgba(255,255,255,0.12);
+  position: relative;
+  overflow: hidden;
+  box-shadow: 0 8px 32px rgba(0,0,0,0.2);
+}
+
+.calendar-view::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, rgba(255,255,255,0.08) 0%, rgba(255,255,255,0.02) 100%);
+  z-index: -1;
+}
+
+.form-group {
+  margin-bottom: 20px;
+}
+
+.form-group label {
+  display: block;
+  margin-bottom: 8px;
+  color: white;
+  font-weight: 600;
+  font-size: 14px;
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid rgba(255,255,255,0.3);
+  border-radius: 10px;
+  background: rgba(255,255,255,0.1);
+  color: white;
+  font-size: 14px;
+  backdrop-filter: blur(10px);
+}
+
+.form-group input::placeholder,
+.form-group textarea::placeholder {
+  color: rgba(255,255,255,0.6);
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+  outline: none;
+  border-color: rgba(255,255,255,0.5);
+  background: rgba(255,255,255,0.15);
+}
+
+.platform-selector {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+
+.platform-option {
+  padding: 10px;
+  border: 1px solid rgba(255,255,255,0.3);
+  border-radius: 8px;
+  background: rgba(255,255,255,0.1);
+  color: white;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  text-align: center;
+  font-size: 13px;
+}
+
+.platform-option.selected {
+  background: rgba(255,255,255,0.25);
+  border-color: rgba(255,255,255,0.5);
+}
+
+.platform-option:hover {
+  background: rgba(255,255,255,0.2);
+}
+
+.schedule-button {
+  width: 100%;
+  padding: 15px;
+  background: rgba(255,255,255,0.25);
+  border: 1px solid rgba(255,255,255,0.3);
+  border-radius: 10px;
+  color: white;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  backdrop-filter: blur(10px);
+}
+
+.schedule-button:hover {
+  background: rgba(255,255,255,0.35);
+  transform: translateY(-2px);
+}
+
+.calendar-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+  color: white;
+}
+
+.calendar-nav {
+  display: flex;
+  gap: 10px;
+}
+
+.calendar-nav button {
+  padding: 8px 12px;
+  background: rgba(255,255,255,0.2);
+  border: 1px solid rgba(255,255,255,0.3);
+  border-radius: 6px;
+  color: white;
+  cursor: pointer;
+  font-size: 12px;
+}
+
+.calendar-nav button:hover {
+  background: rgba(255,255,255,0.3);
+}
+
+.calendar-grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 2px;
+  margin-bottom: 20px;
+}
+
+.calendar-day-header {
+  padding: 10px;
+  text-align: center;
+  color: white;
+  font-weight: 600;
+  font-size: 12px;
+  background: rgba(255,255,255,0.1);
+  border-radius: 6px;
+}
+
+.calendar-day {
+  aspect-ratio: 1;
+  padding: 8px;
+  background: rgba(255,255,255,0.05);
+  border-radius: 6px;
+  color: white;
+  font-size: 12px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.calendar-day:hover {
+  background: rgba(255,255,255,0.15);
+}
+
+.calendar-day.has-posts {
+  background: rgba(232,132,2,0.2);
+  border: 1px solid rgba(232,132,2,0.3);
+}
+
+.calendar-day.today {
+  background: rgba(255,255,255,0.2);
+  border: 1px solid rgba(255,255,255,0.4);
+  font-weight: 600;
+}
+
+.post-indicator {
+  width: 4px;
+  height: 4px;
+  background: #E85002;
+  border-radius: 50%;
+  margin-top: 2px;
+}
+
+.scheduled-posts {
+  margin-top: 20px;
+}
+
+.scheduled-posts h3 {
+  color: white;
+  margin-bottom: 15px;
+  font-size: 18px;
+}
+
+.post-item {
+  background: rgba(255,255,255,0.1);
+  border-radius: 10px;
+  padding: 15px;
+  margin-bottom: 10px;
+  border: 1px solid rgba(255,255,255,0.2);
+}
+
+.post-time {
+  color: rgba(255,255,255,0.8);
+  font-size: 12px;
+  margin-bottom: 5px;
+}
+
+.post-content {
+  color: white;
+  font-size: 14px;
+  margin-bottom: 8px;
+}
+
+.post-platforms {
+  display: flex;
+  gap: 5px;
+  font-size: 11px;
+}
+
+.platform-tag {
+  padding: 2px 6px;
+  background: rgba(255,255,255,0.2);
+  border-radius: 4px;
+  color: white;
+}
+
+.optimal-times {
+  background: rgba(76,175,80,0.2);
+  border-radius: 10px;
+  padding: 15px;
+  margin-top: 20px;
+  border: 1px solid rgba(76,175,80,0.3);
+}
+
+.optimal-times h4 {
+  color: white;
+  margin-bottom: 10px;
+  font-size: 14px;
+}
+
+.time-suggestion {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 8px;
+  background: rgba(255,255,255,0.1);
+  border-radius: 6px;
+  margin-bottom: 5px;
+  color: white;
+  font-size: 12px;
+}
+
+@media (max-width: 768px) {
+  .schedule-grid {
+    grid-template-columns: 1fr;
+  }
+  
+  .platform-selector {
+    grid-template-columns: 1fr;
+  }
+}
+</style>
+</head>
+<body>
+
+<div class="schedule-container">
+  <div class="header">
+    <h1><i class="fas fa-calendar-alt"></i> Smart Scheduler</h1>
+    <p>Schedule posts for optimal engagement across all platforms</p>
+  </div>
+  
+  <div class="schedule-grid">
+    <div class="schedule-form">
+      <h2 style="color: white; margin-bottom: 20px;"><i class="fas fa-plus-circle"></i> Schedule New Post</h2>
+      
+      <div class="form-group">
+        <label><i class="fas fa-pen"></i> Post Content</label>
+        <textarea rows="3" placeholder="What would you like to share?"></textarea>
+      </div>
+      
+      <div class="form-group">
+        <label><i class="fas fa-globe"></i> Select Platforms</label>
+        <div class="platform-selector">
+          <div class="platform-option selected"><i class="fas fa-camera"></i> Instagram</div>
+          <div class="platform-option selected"><i class="fas fa-briefcase"></i> LinkedIn</div>
+          <div class="platform-option"><i class="fas fa-twitter"></i> X (Twitter)</div>
+          <div class="platform-option"><i class="fas fa-pinterest"></i> Pinterest</div>
+        </div>
+      </div>
+      
+      <div class="form-group">
+        <label><i class="fas fa-calendar"></i> Date</label>
+        <input type="date" value="2025-01-20">
+      </div>
+      
+      <div class="form-group">
+        <label><i class="fas fa-clock"></i> Time</label>
+        <input type="time" value="14:00">
+      </div>
+      
+      <div class="form-group">
+        <label>Timezone</label>
+        <select>
+          <option>Asia/Kolkata (UTC+5:30)</option>
+          <option>UTC</option>
+          <option>America/New_York</option>
+          <option>Europe/London</option>
+        </select>
+      </div>
+      
+      <div class="form-group">
+        <label>Repeat</label>
+        <select>
+          <option>Don't repeat</option>
+          <option>Daily</option>
+          <option>Weekly</option>
+          <option>Monthly</option>
+        </select>
+      </div>
+      
+      <button class="schedule-button"><i class="fas fa-calendar-check"></i> Schedule Post</button>
+      
+      <div class="optimal-times">
+        <h4><i class="fas fa-lightbulb"></i> AI-Recommended Times</h4>
+        <div class="time-suggestion">
+          <span>9:00 AM - 11:00 AM</span>
+          <span style="color: #4CAF50; font-size: 10px;"><i class="fas fa-fire"></i> Peak engagement</span>
+        </div>
+        <div class="time-suggestion">
+          <span>2:00 PM - 4:00 PM</span>
+          <span style="color: #FFC107; font-size: 10px;"><i class="fas fa-chart-line"></i> High activity</span>
+        </div>
+        <div class="time-suggestion">
+          <span>7:00 PM - 9:00 PM</span>
+          <span style="color: #2196F3; font-size: 10px;"><i class="fas fa-users"></i> Good reach</span>
+        </div>
+      </div>
+    </div>
+    
+    <div class="calendar-view">
+      <div class="calendar-header">
+        <h2 style="color: white;">January 2025</h2>
+        <div class="calendar-nav">
+          <button><i class="fas fa-chevron-left"></i> Previous</button>
+          <button><i class="fas fa-home"></i> Today</button>
+          <button><i class="fas fa-chevron-right"></i> Next</button>
+        </div>
+      </div>
+      
+      <div class="calendar-grid">
+        <div class="calendar-day-header">Sun</div>
+        <div class="calendar-day-header">Mon</div>
+        <div class="calendar-day-header">Tue</div>
+        <div class="calendar-day-header">Wed</div>
+        <div class="calendar-day-header">Thu</div>
+        <div class="calendar-day-header">Fri</div>
+        <div class="calendar-day-header">Sat</div>
+        
+        <div class="calendar-day">29</div>
+        <div class="calendar-day">30</div>
+        <div class="calendar-day">31</div>
+        <div class="calendar-day">1</div>
+        <div class="calendar-day">2</div>
+        <div class="calendar-day">3</div>
+        <div class="calendar-day">4</div>
+        
+        <div class="calendar-day">5</div>
+        <div class="calendar-day">6</div>
+        <div class="calendar-day">7</div>
+        <div class="calendar-day has-posts">8<div class="post-indicator"></div></div>
+        <div class="calendar-day">9</div>
+        <div class="calendar-day">10</div>
+        <div class="calendar-day">11</div>
+        
+        <div class="calendar-day">12</div>
+        <div class="calendar-day">13</div>
+        <div class="calendar-day">14</div>
+        <div class="calendar-day has-posts">15<div class="post-indicator"></div></div>
+        <div class="calendar-day">16</div>
+        <div class="calendar-day">17</div>
+        <div class="calendar-day">18</div>
+        
+        <div class="calendar-day">19</div>
+        <div class="calendar-day today">20<div class="post-indicator"></div></div>
+        <div class="calendar-day">21</div>
+        <div class="calendar-day">22</div>
+        <div class="calendar-day">23</div>
+        <div class="calendar-day">24</div>
+        <div class="calendar-day">25</div>
+        
+        <div class="calendar-day">26</div>
+        <div class="calendar-day">27</div>
+        <div class="calendar-day">28</div>
+        <div class="calendar-day">29</div>
+        <div class="calendar-day">30</div>
+        <div class="calendar-day">31</div>
+        <div class="calendar-day">1</div>
+      </div>
+      
+      <div class="scheduled-posts">
+        <h3><i class="fas fa-list-alt"></i> Today's Scheduled Posts</h3>
+        
+        <div class="post-item">
+          <div class="post-time"><i class="fas fa-clock"></i> 9:00 AM</div>
+          <div class="post-content">Product launch announcement with new features...</div>
+          <div class="post-platforms">
+            <span class="platform-tag"><i class="fas fa-camera"></i> Instagram</span>
+            <span class="platform-tag"><i class="fas fa-briefcase"></i> LinkedIn</span>
+          </div>
+        </div>
+        
+        <div class="post-item">
+          <div class="post-time"><i class="fas fa-clock"></i> 2:00 PM</div>
+          <div class="post-content">Industry insights and weekly updates...</div>
+          <div class="post-platforms">
+            <span class="platform-tag"><i class="fas fa-briefcase"></i> LinkedIn</span>
+            <span class="platform-tag"><i class="fas fa-twitter"></i> X</span>
+          </div>
+        </div>
+        
+        <div class="post-item">
+          <div class="post-time"><i class="fas fa-clock"></i> 7:30 PM</div>
+          <div class="post-content">Behind the scenes content and team highlights...</div>
+          <div class="post-platforms">
+            <span class="platform-tag"><i class="fas fa-camera"></i> Instagram</span>
+            <span class="platform-tag"><i class="fas fa-pinterest"></i> Pinterest</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+// Platform selection
+document.querySelectorAll('.platform-option').forEach(option => {
+  option.addEventListener('click', function() {
+    this.classList.toggle('selected');
+  });
+});
+
+// Calendar navigation
+document.querySelectorAll('.calendar-nav button').forEach(button => {
+  button.addEventListener('click', function() {
+    alert('Calendar navigation coming soon!');
+  });
+});
+
+// Schedule post
+document.querySelector('.schedule-button').addEventListener('click', function() {
+  alert('Post scheduled successfully!');
+});
+
+// Calendar day selection
+document.querySelectorAll('.calendar-day').forEach(day => {
+  day.addEventListener('click', function() {
+    document.querySelectorAll('.calendar-day').forEach(d => d.classList.remove('today'));
+    this.classList.add('today');
+  });
+});
+</script>
+
+</body>
+</html>
