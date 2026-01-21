@@ -1415,3 +1415,14 @@ Not Found: /settings/
 "GET /connections/ HTTP/1.1" 200 9618
 "GET /create-post/ HTTP/1.1" 200 7136
 "GET /create-post/ HTTP/1.1" 200 7136
+"GET /create-post/ HTTP/1.1" 200 13725
+"GET /create-post/ HTTP/1.1" 200 13725
+"GET /create-post/ HTTP/1.1" 200 13725
+"GET /schedule/ HTTP/1.1" 200 13663
+"GET /posts/ HTTP/1.1" 200 4590
+"GET /connections/ HTTP/1.1" 200 9618
+Not Found: /settings/
+"GET /settings/ HTTP/1.1" 404 4196
+"GET / HTTP/1.1" 200 16634
+Not Found: /assets/hero.png
+"GET /assets/hero.png HTTP/1.1" 404 4214

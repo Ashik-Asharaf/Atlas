@@ -1,127 +1,450 @@
 <!DOCTYPE html>
 <html>
 <head>
-<title>Posts</title>
+<title>Social Media Manager - Posts</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 <style>
-body { 
+/* ======================================================
+   DESIGN TOKENS
+====================================================== */
+
+:root {
+  --bg-main: #0a0a0a;
+  --bg-soft: #111111;
+  --bg-light: #f4f4f4;
+
+  --text-main: #f9f9f9;
+  --text-dark: #111111;
+  --text-muted: #8a8a8a;
+
+  --accent: #E85002;
+
+  --radius-xl: 34px;
+  --radius-lg: 26px;
+  --radius-md: 18px;
+  --radius-sm: 12px;
+
+  --blur: 24px;
+  --lift: -10%;
+
+  --gap-lg: 36px;
+  --gap-md: 24px;
+}
+
+/* ======================================================
+   RESET
+====================================================== */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
   font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
   background: #000000;
-  min-height: 100vh;
+  color: var(--text-main);
+  overflow-x: hidden;
   margin: 0;
-  padding: 40px 20px;
+  padding: 0;
 }
-table {
-  width: 100%;
-  border-collapse: collapse;
+
+/* ======================================================
+   NAVIGATION
+====================================================== */
+
+.navbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 70px;
+  background: rgba(255,255,255,0.08);
+  backdrop-filter: blur(25px);
+  -webkit-backdrop-filter: blur(25px);
+  border-bottom: 1px solid rgba(255,255,255,0.12);
+  z-index: 1000;
+  padding: 0 40px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.navbar-brand {
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--text-main);
+  text-decoration: none;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.navbar-brand i {
+  color: var(--accent);
+}
+
+.navbar-nav {
+  display: flex;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  gap: 30px;
+}
+
+.navbar-nav li {
+  position: relative;
+}
+
+.navbar-nav a {
+  color: var(--text-main);
+  text-decoration: none;
+  font-weight: 500;
+  font-size: 14px;
+  padding: 8px 16px;
+  border-radius: var(--radius-sm);
+  transition: all 0.3s ease;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.navbar-nav a:hover {
+  background: rgba(255,255,255,0.1);
+  color: var(--accent);
+}
+
+.navbar-nav a.active {
+  background: rgba(232,132,2,0.2);
+  color: var(--accent);
+}
+
+/* ======================================================
+   MAIN CONTENT
+====================================================== */
+
+.main-content {
+  margin-top: 70px;
+  min-height: calc(100vh - 70px);
+  padding: 40px;
+}
+
+.container { 
+  max-width: 1200px; 
+  margin: 0 auto; 
+  padding: 20px; 
+}
+
+/* ======================================================
+   POSTS TABLE
+====================================================== */
+
+.posts-table {
   background: rgba(255,255,255,0.08);
   backdrop-filter: blur(25px);
   -webkit-backdrop-filter: blur(25px);
   border-radius: 24px;
   border: 1px solid rgba(255,255,255,0.12);
   overflow: hidden;
-  position: relative;
   box-shadow: 0 8px 32px rgba(0,0,0,0.2);
 }
 
-table::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(135deg, rgba(255,255,255,0.08) 0%, rgba(255,255,255,0.02) 100%);
-  z-index: -1;
+.table-header {
+  padding: 24px;
+  border-bottom: 1px solid rgba(255,255,255,0.12);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
 }
-th, td {
-  padding: 16px;
-  border-bottom: 1px solid rgba(255,255,255,0.1);
-  position: relative;
-  z-index: 1;
+
+.table-header h2 {
+  font-size: 20px;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.table-header h2 i {
+  color: var(--accent);
+}
+
+.filter-buttons {
+  display: flex;
+  gap: 10px;
+}
+
+.filter-btn {
+  padding: 8px 16px;
+  background: rgba(255,255,255,0.1);
+  border: 1px solid rgba(255,255,255,0.2);
+  border-radius: 8px;
   color: white;
-  font-family: 'Inter', sans-serif;
+  font-size: 12px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.filter-btn:hover {
+  background: rgba(255,255,255,0.15);
+  border-color: rgba(255,255,255,0.3);
+}
+
+.filter-btn.active {
+  background: var(--accent);
+  border-color: var(--accent);
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+th, td {
+  padding: 16px 24px;
+  text-align: left;
+  border-bottom: 1px solid rgba(255,255,255,0.08);
 }
 
 th {
   font-weight: 600;
+  font-size: 13px;
+  color: rgba(255,255,255,0.7);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+td {
+  font-size: 14px;
   color: rgba(255,255,255,0.9);
+}
+
+tr:hover {
   background: rgba(255,255,255,0.05);
 }
-.status.failed { color: #f44336; font-weight: 600; }
-.status.scheduled { color: #FF9800; font-weight: 600; }
-.status.posted { color: #4CAF50; font-weight: 600; }
+
+.status-badge {
+  display: inline-block;
+  padding: 4px 12px;
+  border-radius: 12px;
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.status-badge.posted {
+  background: rgba(76,175,80,0.2);
+  color: #4CAF50;
+  border: 1px solid rgba(76,175,80,0.3);
+}
+
+.status-badge.scheduled {
+  background: rgba(33,150,243,0.2);
+  color: #2196F3;
+  border: 1px solid rgba(33,150,243,0.3);
+}
+
+.status-badge.draft {
+  background: rgba(255,255,255,0.1);
+  color: rgba(255,255,255,0.8);
+  border: 1px solid rgba(255,255,255,0.2);
+}
+
+.platform-icons {
+  display: flex;
+  gap: 8px;
+}
+
+.platform-icon {
+  width: 24px;
+  height: 24px;
+  background: rgba(255,255,255,0.1);
+  border-radius: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 12px;
+}
+
+.action-buttons {
+  display: flex;
+  gap: 8px;
+}
+
+.action-btn {
+  padding: 6px 12px;
+  background: rgba(255,255,255,0.1);
+  border: 1px solid rgba(255,255,255,0.2);
+  border-radius: 6px;
+  color: white;
+  font-size: 11px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.action-btn:hover {
+  background: rgba(255,255,255,0.15);
+  border-color: rgba(255,255,255,0.3);
+}
+
+/* ======================================================
+   RESPONSIVE
+====================================================== */
+
+@media (max-width: 768px) {
+  .navbar {
+    padding: 0 20px;
+  }
+  
+  .navbar-nav {
+    gap: 15px;
+  }
+  
+  .navbar-nav a {
+    padding: 6px 12px;
+    font-size: 13px;
+  }
+  
+  .main-content {
+    padding: 20px;
+  }
+  
+  .table-header {
+    flex-direction: column;
+    gap: 16px;
+    align-items: flex-start;
+  }
+  
+  .filter-buttons {
+    width: 100%;
+    justify-content: space-between;
+  }
+  
+  th, td {
+    padding: 12px 16px;
+    font-size: 12px;
+  }
+  
+  .platform-icons {
+    flex-direction: column;
+    gap: 4px;
+  }
+}
 </style>
 </head>
 <body>
 
-<h2><i class="fas fa-chart-line"></i> Multi-Platform Posts History</h2>
+<!-- NAVBAR -->
+<header class="navbar">
+  <a href="/" class="navbar-brand">
+    <i class="fas fa-rocket"></i>
+    Social Media Manager
+  </a>
 
-<table>
-<tr>
-  <th><i class="fas fa-paperclip"></i> Media</th>
-  <th><i class="fas fa-globe"></i> Platforms</th>
-  <th><i class="fas fa-chart-bar"></i> Status</th>
-  <th><i class="fas fa-calendar"></i> Scheduled</th>
-  <th><i class="fas fa-cog"></i> Action</th>
-</tr>
+  <ul class="navbar-nav">
+    <li>
+      <a href="/">
+        <i class="fas fa-home"></i>
+        Dashboard
+      </a>
+    </li>
 
-<tr>
-  <td><i class="fas fa-camera"></i> Product Launch</td>
-  <td><i class="fas fa-camera"></i> Instagram, <i class="fas fa-briefcase"></i> LinkedIn</td>
-  <td class="status posted"><i class="fas fa-check-circle"></i> Posted</td>
-  <td>—</td>
-  <td><button style="padding: 4px 8px; font-size: 12px;"><i class="fas fa-chart-line"></i> View Analytics</button></td>
-</tr>
+    <li>
+      <a href="/create-post/">
+        <i class="fas fa-plus-circle"></i>
+        Create
+      </a>
+    </li>
 
-<tr>
-  <td><i class="fas fa-video"></i> Company Update</td>
-  <td><i class="fas fa-twitter"></i> X, <i class="fas fa-pinterest"></i> Pinterest</td>
-  <td class="status failed"><i class="fas fa-times-circle"></i> Failed</td>
-  <td>12 Jan 10:00</td>
-  <td><button style="padding: 4px 8px; font-size: 12px;"><i class="fas fa-redo"></i> Retry</button></td>
-</tr>
+    <li>
+      <a href="/schedule/">
+        <i class="fas fa-calendar-alt"></i>
+        Schedule
+      </a>
+    </li>
 
-<tr>
-  <td><i class="fas fa-image"></i> Team Event</td>
-  <td><i class="fas fa-camera"></i> Instagram, <i class="fas fa-briefcase"></i> LinkedIn, <i class="fas fa-twitter"></i> X</td>
-  <td class="status scheduled"><i class="fas fa-clock"></i> Scheduled</td>
-  <td>15 Jan 2:00 PM</td>
-  <td><button style="padding: 4px 8px; font-size: 12px;"><i class="fas fa-edit"></i> Edit</button></td>
-</tr>
+    <li>
+      <a href="/posts/" class="active">
+        <i class="fas fa-list"></i>
+        Posts
+      </a>
+    </li>
 
-<tr>
-  <td><i class="fas fa-film"></i> Tutorial Video</td>
-  <td><i class="fas fa-camera"></i> Instagram, <i class="fas fa-pinterest"></i> Pinterest</td>
-  <td class="status posted"><i class="fas fa-check-circle"></i> Posted</td>
-  <td>—</td>
-  <td><button style="padding: 4px 8px; font-size: 12px;"><i class="fas fa-chart-line"></i> View Analytics</button></td>
-</tr>
+    <li>
+      <a href="/connections/">
+        <i class="fas fa-link"></i>
+        Connections
+      </a>
+    </li>
 
-<tr>
-  <td><i class="fas fa-chart-bar"></i> Industry Report</td>
-  <td><i class="fas fa-briefcase"></i> LinkedIn, <i class="fas fa-twitter"></i> X</td>
-  <td class="status scheduled"><i class="fas fa-clock"></i> Scheduled</td>
-  <td>18 Jan 9:00 AM</td>
-  <td><button style="padding: 4px 8px; font-size: 12px;"><i class="fas fa-edit"></i> Edit</button></td>
-</tr>
-</table>
+    <li>
+      <a href="/settings/">
+        <i class="fas fa-cog"></i>
+        Settings
+      </a>
+    </li>
+  </ul>
+</header>
 
-<div class="performance-summary">
-  <h3><i class="fas fa-chart-pie"></i> Performance Summary</h3>
-  <div style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 15px; margin-top: 15px;">
-    <div style="text-align: center;">
-      <div style="font-size: 24px; font-weight: bold;">24</div>
-      <div style="font-size: 12px; color: #666;"><i class="fas fa-file-alt"></i> Total Posts</div>
-    </div>
-    <div style="text-align: center;">
-      <div style="font-size: 24px; font-weight: bold; color: green;">92%</div>
-      <div style="font-size: 12px; color: #666;"><i class="fas fa-check-double"></i> Success Rate</div>
-    </div>
-    <div style="text-align: center;">
-      <div style="font-size: 24px; font-weight: bold;">15.2K</div>
-      <div style="font-size: 12px; color: #666;"><i class="fas fa-users"></i> Total Reach</div>
-    </div>
-    <div style="text-align: center;">
-      <div style="font-size: 24px; font-weight: bold;">847</div>
-      <div style="font-size: 12px; color: #666;"><i class="fas fa-heart"></i> Engagements</div>
+<!-- MAIN CONTENT -->
+<div class="main-content">
+  <div class="container">
+    <div class="posts-table">
+      <div class="table-header">
+        <h2><i class="fas fa-list"></i> Post History</h2>
+        <div class="filter-buttons">
+          <button class="filter-btn active">All</button>
+          <button class="filter-btn">Posted</button>
+          <button class="filter-btn">Scheduled</button>
+          <button class="filter-btn">Drafts</button>
+        </div>
+      </div>
+      
+      <table>
+        <thead>
+          <tr>
+            <th>Content</th>
+            <th>Platforms</th>
+            <th>Status</th>
+            <th>Date</th>
+            <th>Engagement</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>
+              <div style="max-width: 300px;">
+                <div style="font-weight: 500; margin-bottom: 4px;">New product launch! 🚀</div>
+                <div style="font-size: 12px; color: rgba(255,255,255,0.6);">Excited to announce our latest innovation...</div>
+              </div>
+            </td>
+            <td>
+              <div class="platform-icons">
+                <div class="platform-icon"><i class="fab fa-instagram"></i></div>
+                <div class="platform-icon"><i class="fab fa-linkedin"></i></div>
+                <div class="platform-icon"><i class="fab fa-twitter"></i></div>
+              </div>
+            </td>
+            <td><span class="status-badge posted">Posted</span></td>
+            <td>Jan 20, 2025</td>
+            <td>
+              <div style="font-size: 12px;">
+                <div><i class="fas fa-heart" style="color: #f44336;"></i> 234</div>
+                <div><i class="fas fa-share" style="color: #2196F3;"></i> 45</div>
+              </div>
+            </td>
+            <td>
+              <div class="action-buttons">
+                <button class="action-btn">View</button>
+                <button class="action-btn">Edit</button>
+              </div>
+            </td>
+          </tr>
+        </tbody>
+      </table>
     </div>
   </div>
 </div>
